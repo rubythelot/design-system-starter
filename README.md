@@ -29,6 +29,29 @@ npm run eval:all   # gate the example component against the guide
 5. **Document foundations** — fill in `design-system/foundations/*.md` (the eval judge reads these).
 6. **Build components** — for each: write the spec (`_TEMPLATE.md`), implement in `src/components/` (tokens only, spec-linked), add to the gallery, then **`/eval-component <Name>`** (or `npm run eval <Name>`) until it PASSES.
 
+## Re-syncing tokens from Figma
+
+When the design changes in Figma (new brand color, spacing tweak, added theme), pull it into the repo. Sync is **pull-based** — nothing watches Figma; you (or a Claude Code session) run it when designers publish:
+
+1. **Re-extract** — pull the changed variable collections / text styles / effect styles (Figma MCP or Dev Mode) and update the matching `design-system/tokens/*.json`. Values only; the structure stays.
+2. **Rebuild the CSS** —
+
+   ```bash
+   npm run tokens
+   ```
+
+3. **Log the sync** — append what changed (and why) to `VERSIONHISTORY.md`:
+
+   ```bash
+   npm run tokens:log -- --note "why this sync" --figma-version "<version name/ID/link>"
+   ```
+
+   The script diffs the token JSON against the last commit and records every added/changed/removed token (including theme/breakpoint overrides), newest first. It's a no-op if nothing changed. Add `--dry-run` to preview.
+
+4. **Commit all three** — `tokens/*.json` + `dist/tokens.css` + `VERSIONHISTORY.md`. Components don't change: they reference semantic tokens, so the new values flow through on their own. If you added/renamed a token **group**, also update the map in `tailwind.config.js`, and check components still pass `npm run eval:all`.
+
+In a Claude Code session, just ask for a re-sync — `CLAUDE.md` requires the session to follow this workflow, including the changelog entry.
+
 ## What's generic vs. what you replace
 
 | Reuse as-is | Replace per client |
