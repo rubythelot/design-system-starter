@@ -5,6 +5,7 @@
   "description": "Reusable starter for building a client design system: tokens → CSS, React + Tailwind components, and a style-guide eval.",
   "scripts": {
     "tokens": "node design-system/tokens/build.mjs",
+    "tokens:log": "node design-system/tokens/changelog.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

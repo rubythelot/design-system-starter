@@ -54,13 +54,17 @@ Consuming apps import fonts then tokens:
 
 ## Workflow: re-syncing tokens from Figma
 
-Re-extract the variables/styles, update the JSON in `tokens/`, then regenerate:
+Re-extract the variables/styles, update the JSON in `tokens/`, then regenerate and log:
 
 ```bash
 node design-system/tokens/build.mjs
+node design-system/tokens/changelog.mjs --note "why this sync" --figma-version "<name/ID/link>"
 ```
 
-Edit `tokens/*.json`; `dist/tokens.css` is always generated. Commit both.
+Edit `tokens/*.json`; `dist/tokens.css` is always generated. The changelog diffs the
+token JSON against HEAD and appends what changed (added/changed/removed, incl. theme +
+breakpoint modes) to `VERSIONHISTORY.md` — **required on every sync**, before committing.
+Commit all three (JSON + dist + VERSIONHISTORY.md).
 
 ## Component stack
 
