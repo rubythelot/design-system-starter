@@ -6,6 +6,19 @@ future session (or a client) would otherwise have to reverse-engineer. Newest fi
 
 ---
 
+## 2026-07-06
+
+**Ported the deterministic Figma token sync from mariusroosendaal/design-system-starter**
+(plugin + `transform.mjs` + `sync.mjs` CLI + local server + `figma-token-sync.yml` CI +
+`/sync-tokens` skill). It replaces "agent re-extracts via Figma MCP" as the *preferred*
+sync path — deterministic, no-LLM, designer-triggerable. De-branded for the boilerplate
+(`SNAP Token Sync` → `DS Token Sync`); the source repo's foundations docs were **not**
+ported (client-specific; this repo is the boilerplate). Integrated with our sync
+contract: CI and the skill both append the `VERSIONHISTORY.md` entry. Rejected:
+porting from uschamber.com's copy (multi-system layout — more adaptation for no
+boilerplate benefit) and keeping the manual MCP flow as primary (non-deterministic,
+un-triggerable by designers).
+
 ## 2026-06-22
 
 **Breakpoints are single-sourced from `design-system/tokens/dimension.json`.** They had

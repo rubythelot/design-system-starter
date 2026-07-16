@@ -54,7 +54,10 @@ Consuming apps import fonts then tokens:
 
 ## Workflow: re-syncing tokens from Figma
 
-Re-extract the variables/styles, update the JSON in `tokens/`, then regenerate and log:
+Preferred: the deterministic sync — `/sync-tokens` (skill), or `npm run sync -- <export.json>`
+from the plugin's export, or the designer-driven CI flow (`figma-token-sync.yml`). See
+`design-system/tokens/figma-sync/README.md`. Manual fallback: re-extract the
+variables/styles, update the JSON in `tokens/`, then regenerate and log:
 
 ```bash
 node design-system/tokens/build.mjs

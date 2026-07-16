@@ -33,7 +33,7 @@ npm run eval:all   # gate the example component against the guide
 
 When the design changes in Figma (new brand color, spacing tweak, added theme), pull it into the repo. Sync is **pull-based** — nothing watches Figma; you (or a Claude Code session) run it when designers publish:
 
-1. **Re-extract** — pull the changed variable collections / text styles / effect styles (Figma MCP or Dev Mode) and update the matching `design-system/tokens/*.json`. Values only; the structure stays.
+1. **Re-extract** — preferred: the **deterministic sync** (`design-system/tokens/figma-sync/` — a Figma plugin + transformer; see its README). Run `npm run sync:serve` and click Sync in the plugin, or `npm run sync -- <export.json>`; the designer's "Sync to GitHub" button even opens a token PR via CI (`figma-token-sync.yml`). Fallback: pull the changed variables/styles by hand (Figma MCP or Dev Mode) and update `design-system/tokens/*.json`. Values only; the structure stays.
 2. **Rebuild the CSS** —
 
    ```bash
